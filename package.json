@@ -1,6 +1,6 @@
 {
-  "name": "env-viewer",
-  "displayName": "ENV Viewer",
+  "name": "dotclip",
+  "displayName": "Dotclip",
   "description": "Copy any value from your .env files in one click",
   "version": "1.0.0",
   "publisher": "AlanGeirnaert",
@@ -27,14 +27,14 @@
   "contributes": {
     "commands": [
       {
-        "command": "env-viewer.copyValue",
+        "command": "dotclip.copyValue",
         "title": "Copy env value"
       }
     ],
     "menus": {
       "commandPalette": [
         {
-          "command": "env-viewer.copyValue",
+          "command": "dotclip.copyValue",
           "when": "false"
         }
       ]
@@ -50,12 +50,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/alangnt/env-viewer"
+    "url": "https://github.com/alangnt/dotclip"
   },
   "bugs": {
-    "url": "https://github.com/alangnt/env-viewer/issues"
+    "url": "https://github.com/alangnt/dotclip/issues"
   },
-  "homepage": "https://github.com/alangnt/env-viewer#readme",
+  "homepage": "https://github.com/alangnt/dotclip#readme",
   "scripts": {
     "vscode:prepublish": "pnpm run package",
     "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
