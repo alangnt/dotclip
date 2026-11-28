@@ -70,9 +70,12 @@ export function activate(context: vscode.ExtensionContext) {
     },
   );
 
-  // Attach the provider to files whose language is "environments"
+  // Attach the provider to .env files without replacing their language,
+  // so VS Code's built-in "dotenv" syntax colors keep working.
+  // The filename pattern also catches .env files that another extension
+  // (e.g. DotENV) has given a different language id.
   const lensProvider = vscode.languages.registerCodeLensProvider(
-    { language: 'environments' },
+    [{ language: 'dotenv' }, { pattern: '**/.env*' }],
     new EnvCodeLensProvider(),
   );
 

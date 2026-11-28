@@ -1,4 +1,7 @@
 import * as assert from 'assert';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import * as vscode from 'vscode';
 import { EnvCodeLensProvider, parseLine } from '../extension';
 
@@ -10,9 +13,9 @@ const SAMPLE_ENV = [
   'PORT=3000',
 ].join('\n');
 
-// Opens an in-memory document (no file on disk) with our language id
+// Opens an in-memory document (no file on disk) as a dotenv file
 function openEnvDocument(content: string): Thenable<vscode.TextDocument> {
-  return vscode.workspace.openTextDocument({ language: 'environments', content });
+  return vscode.workspace.openTextDocument({ language: 'dotenv', content });
 }
 
 // Unit tests: parseLine() alone, no editor involved
@@ -135,7 +138,7 @@ suite('Extension (end-to-end)', () => {
     assert.strictEqual(await vscode.env.clipboard.readText(), '3000');
   });
 
-  test('VS Code shows our lenses on an environments document', async () => {
+  test('VS Code shows our lenses on a dotenv document', async () => {
     const doc = await openEnvDocument(SAMPLE_ENV);
     // Ask VS Code for the lenses it would show in the editor
     const lenses = await vscode.commands.executeCommand<vscode.CodeLens[]>(
@@ -149,5 +152,25 @@ suite('Extension (end-to-end)', () => {
       '$(copy) Copy API_KEY',
       '$(copy) Copy PORT',
     ]);
+  });
+
+  test('a real .env.local file keeps the dotenv language and gets lenses', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dotclip-'));
+    const file = path.join(dir, '.env.local');
+    fs.writeFileSync(file, SAMPLE_ENV);
+
+    try {
+      const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(file));
+      // dotclip must not take over the language, or syntax colors are lost
+      assert.strictEqual(doc.languageId, 'dotenv');
+
+      const lenses = await vscode.commands.executeCommand<vscode.CodeLens[]>(
+        'vscode.executeCodeLensProvider',
+        doc.uri,
+      );
+      assert.strictEqual(lenses.length, 3);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
