@@ -2,7 +2,7 @@
   "name": "env-viewer",
   "displayName": "env-viewer",
   "description": "A small extension that allows you to copy/paste your env variables in one click",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "vscode": "^1.146.0"
   },
