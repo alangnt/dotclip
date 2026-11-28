@@ -109,7 +109,7 @@ suite('EnvCodeLensProvider', () => {
     const [first] = new EnvCodeLensProvider().provideCodeLenses(doc);
 
     assert.strictEqual(first.command?.title, '$(copy) Copy DB_URL');
-    assert.strictEqual(first.command?.command, 'env-viewer.copyValue');
+    assert.strictEqual(first.command?.command, 'dotclip.copyValue');
     assert.deepStrictEqual(first.command?.arguments, ['DB_URL', 'postgres://localhost:5432/app']);
   });
 
@@ -123,14 +123,14 @@ suite('EnvCodeLensProvider', () => {
 suite('Extension (end-to-end)', () => {
   // Start the extension before these tests, like opening a .env file would
   suiteSetup(async () => {
-    const extension = vscode.extensions.all.find((ext) => ext.packageJSON.name === 'env-viewer');
-    assert.ok(extension, 'env-viewer extension not found');
+    const extension = vscode.extensions.all.find((ext) => ext.packageJSON.name === 'dotclip');
+    assert.ok(extension, 'dotclip extension not found');
     await extension.activate();
   });
 
   test('copy command writes the value to the clipboard', async () => {
     await vscode.env.clipboard.writeText('');
-    await vscode.commands.executeCommand('env-viewer.copyValue', 'PORT', '3000');
+    await vscode.commands.executeCommand('dotclip.copyValue', 'PORT', '3000');
 
     assert.strictEqual(await vscode.env.clipboard.readText(), '3000');
   });

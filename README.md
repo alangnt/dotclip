@@ -1,10 +1,10 @@
-# ENV Viewer
+# Dotclip
 
 Copy any value from your `.env` files in one click.
 
 ## Features
 
-ENV Viewer adds a **Copy KEY** link above every variable in your `.env` files. Click it and the value goes straight to your clipboard. No more selecting text by hand, and no more copying the quotes by accident.
+Dotclip adds a **Copy KEY** link above every variable in your `.env` files. Click it and the value goes straight to your clipboard. No more selecting text by hand, and no more copying the quotes by accident.
 
 - Works on any file matching `.env*` (`.env`, `.env.local`, `.env.production`, …)
 - Removes surrounding quotes, so `API_KEY="abc123"` copies `abc123`

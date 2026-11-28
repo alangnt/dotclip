@@ -49,7 +49,7 @@ export class EnvCodeLensProvider implements vscode.CodeLensProvider {
       lenses.push(
         new vscode.CodeLens(line.range, {
           title: `$(copy) Copy ${entry.key}`,     // $(copy) = copy icon
-          command: 'env-viewer.copyValue',        // must match package.json
+          command: 'dotclip.copyValue',        // must match package.json
           arguments: [entry.key, entry.value],    // passed to the command below
         }),
       );
@@ -63,7 +63,7 @@ export class EnvCodeLensProvider implements vscode.CodeLensProvider {
 export function activate(context: vscode.ExtensionContext) {
   // The command: receives the arguments from the CodeLens
   const copyCommand = vscode.commands.registerCommand(
-    'env-viewer.copyValue',
+    'dotclip.copyValue',
     async (key: string, value: string) => {
       await vscode.env.clipboard.writeText(value);
       vscode.window.setStatusBarMessage(`$(check) Copied ${key}`, 2000);
