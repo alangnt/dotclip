@@ -2,7 +2,7 @@
   "name": "dotclip",
   "displayName": "Dotclip",
   "description": "Copy any value from your .env files in one click",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "AlanGeirnaert",
   "license": "MIT",
   "icon": "Alan.png",
@@ -80,5 +80,9 @@
       "supported": true
     },
     "virtualWorkspaces": true
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.1.4"
   }
 }
