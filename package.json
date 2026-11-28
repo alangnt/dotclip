@@ -17,9 +17,17 @@
     "commands": [
       {
         "command": "env-viewer.copyValue",
-        "title": "Copy value"
+        "title": "Copy env value"
       }
     ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "env-viewer.copyValue",
+          "when": "false"
+        }
+      ]
+    },
     "languages": [
       {
         "id": "environments",
