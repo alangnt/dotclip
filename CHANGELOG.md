@@ -4,6 +4,10 @@ All notable changes to the "env-viewer" extension will be documented in this fil
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [Unreleased]
+## [1.0.0] - 2026-11-28
 
-- Initial release
+### Added
+
+- A **Copy KEY** link above each variable in `.env*` files that copies the value to the clipboard
+- Support for `KEY=value`, `export KEY=value` and single- or double-quoted values
+- A status bar confirmation after each copy

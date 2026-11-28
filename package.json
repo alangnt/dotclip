@@ -1,13 +1,24 @@
 {
   "name": "env-viewer",
-  "displayName": "env-viewer",
-  "description": "A small extension that allows you to copy/paste your env variables in one click",
+  "displayName": "ENV Viewer",
+  "description": "Copy any value from your .env files in one click",
   "version": "1.0.0",
+  "publisher": "AlanGeirnaert",
+  "license": "MIT",
+  "icon": "Alan.png",
   "engines": {
     "vscode": "^1.146.0"
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    ".env",
+    "environment variables",
+    "clipboard",
+    "copy"
   ],
   "activationEvents": [
     "onLanguage:environments"
@@ -41,6 +52,10 @@
     "type": "git",
     "url": "https://github.com/alangnt/env-viewer"
   },
+  "bugs": {
+    "url": "https://github.com/alangnt/env-viewer/issues"
+  },
+  "homepage": "https://github.com/alangnt/env-viewer#readme",
   "scripts": {
     "vscode:prepublish": "pnpm run package",
     "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
