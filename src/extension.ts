@@ -5,7 +5,7 @@ import * as vscode from 'vscode';
 // Comments (#...) and blank lines don't match, so they're skipped.
 const ENV_LINE = /^\s*(?:export\s+)?([A-Za-z_][\w.-]*)\s*=\s*(.*)$/;
 
-function parseLine(text: string): { key: string; value: string } | undefined {
+export function parseLine(text: string): { key: string; value: string } | undefined {
   const match = ENV_LINE.exec(text);
   if (!match) {
     return undefined;
@@ -28,7 +28,7 @@ function parseLine(text: string): { key: string; value: string } | undefined {
 
 // CodeLens provider puts a clickable label above each variable
 // VS Code calls provideCodeLenses() whenever the file opens or changes.
-class EnvCodeLensProvider implements vscode.CodeLensProvider {
+export class EnvCodeLensProvider implements vscode.CodeLensProvider {
   provideCodeLenses(document: vscode.TextDocument): vscode.CodeLens[] {
     const lenses: vscode.CodeLens[] = [];
 
