@@ -16,8 +16,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "env-viewer.helloWorld",
-        "title": "Hello World"
+        "command": "env-viewer.copyValue",
+        "title": "Copy value"
       }
     ],
     "languages": [
