@@ -10,4 +10,5 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - A **Copy KEY** link above each variable in `.env*` files that copies the value to the clipboard
 - Support for `KEY=value`, `export KEY=value` and single- or double-quoted values
+- Inline comments (`KEY=value # note`) are left out of the copied value
 - A status bar confirmation after each copy

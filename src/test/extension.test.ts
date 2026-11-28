@@ -49,6 +49,35 @@ suite('parseLine', () => {
     assert.deepStrictEqual(parseLine('EMPTY='), { key: 'EMPTY', value: '' });
   });
 
+  test('drops an inline comment after an unquoted value', () => {
+    assert.deepStrictEqual(parseLine('PORT=3000 # dev only'), { key: 'PORT', value: '3000' });
+  });
+
+  test('drops an inline comment after a quoted value', () => {
+    assert.deepStrictEqual(parseLine('NAME="hello" # greeting'), { key: 'NAME', value: 'hello' });
+    assert.deepStrictEqual(parseLine("NAME='hello'   #greeting"), { key: 'NAME', value: 'hello' });
+  });
+
+  test('keeps # inside quotes', () => {
+    assert.deepStrictEqual(parseLine('PASS="a #b"'), { key: 'PASS', value: 'a #b' });
+  });
+
+  test('keeps # with no space before it', () => {
+    assert.deepStrictEqual(parseLine('URL=https://x.com/#anchor'), {
+      key: 'URL',
+      value: 'https://x.com/#anchor',
+    });
+    assert.deepStrictEqual(parseLine('COLOR=#fff'), { key: 'COLOR', value: '#fff' });
+  });
+
+  test('treats a value that is only a comment as empty', () => {
+    assert.deepStrictEqual(parseLine('EMPTY= # nothing yet'), { key: 'EMPTY', value: '' });
+  });
+
+  test('keeps quotes that appear inside a quoted value', () => {
+    assert.deepStrictEqual(parseLine(`MSG="it's ok"`), { key: 'MSG', value: "it's ok" });
+  });
+
   test('skips comments', () => {
     assert.strictEqual(parseLine('# KEY=value'), undefined);
   });

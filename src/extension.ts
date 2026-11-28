@@ -3,7 +3,16 @@ import * as vscode from 'vscode';
 // Parser turns one line of text into { key, value }
 // Matches lines like:  KEY=value   export KEY="value"   KEY = 'value'
 // Comments (#...) and blank lines don't match, so they're skipped.
-const ENV_LINE = /^\s*(?:export\s+)?([A-Za-z_][\w.-]*)\s*=\s*(.*)$/;
+// The value is captured raw (leading spaces kept) so inline comments can be detected.
+const ENV_LINE = /^\s*(?:export\s+)?([A-Za-z_][\w.-]*)\s*=(.*)$/;
+
+// A quoted value, optionally followed by an inline comment:  "abc"  # note
+// Lazy (.*?) stops at the first closing quote that ends the value.
+const QUOTED_VALUE = /^(["'])(.*?)\1\s*(?:#.*)?$/;
+
+// In an unquoted value, # starts a comment only after whitespace,
+// so URLs like https://x.com/#anchor stay intact.
+const INLINE_COMMENT = /\s#.*$/;
 
 export function parseLine(text: string): { key: string; value: string } | undefined {
   const match = ENV_LINE.exec(text);
@@ -12,18 +21,16 @@ export function parseLine(text: string): { key: string; value: string } | undefi
   }
 
   const key = match[1];
-  let value = match[2].trim();
+  const raw = match[2];
 
-  // Strip surrounding quotes: "abc" -> abc, 'abc' -> abc
-  const quoted =
-    value.length >= 2 &&
-    ((value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'")));
+  // Quoted: keep what's inside the quotes, drop anything after
+  const quoted = QUOTED_VALUE.exec(raw.trim());
   if (quoted) {
-    value = value.slice(1, -1);
+    return { key, value: quoted[2] };
   }
 
-  return { key, value };
+  // Unquoted: drop the inline comment, then the surrounding spaces
+  return { key, value: raw.replace(INLINE_COMMENT, '').trim() };
 }
 
 // CodeLens provider puts a clickable label above each variable
