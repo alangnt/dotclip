@@ -10,6 +10,11 @@ Dotclip adds a **Copy KEY** link above every variable in your `.env` files. Clic
 - Removes surrounding quotes, so `API_KEY="abc123"` copies `abc123`
 - Ignores inline comments, so `PORT=3000 # dev only` copies `3000`
 - Shows a short confirmation in the status bar after each copy
+- Keeps VS Code's syntax colors for `.env` files (and works alongside extensions like DotENV)
+
+## Privacy
+
+Dotclip reads only the `.env` file you have open, and only when you click a Copy link. It makes no network requests, collects no telemetry, and never writes to your files. The status bar confirmation shows the variable name, never its value.
 
 ## Supported syntax
 
@@ -31,7 +36,6 @@ A `#` starts an inline comment only when there's a space before it, so values li
 ## Known limitations
 
 - Values that span several lines aren't supported. Only the first line is copied, including its opening quote.
-- If another extension (for example DotENV) assigns its own language to `.env` files, the Copy links may not appear.
 
 ## Release notes
 
